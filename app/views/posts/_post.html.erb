@@ -1,0 +1,9 @@
+<% content_for :post_title, post.title %>
+
+<div id="<%= dom_id post %>" class="w-full my-5 space-y-5">
+  <% unless current_page?(root_path) %>
+    <div class="prose prose-gray max-w-none dark:prose-invert">
+      <%== marksmithed post.body %>
+    </div>
+  <% end %>
+</div>

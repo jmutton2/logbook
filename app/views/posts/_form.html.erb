@@ -1,0 +1,23 @@
+<%= form_with(model: post, class: "contents") do |form| %>
+  <% if post.errors.any? %>
+    <div id="error_explanation" class="bg-red-50 text-red-500 px-3 py-2 font-medium rounded-md mt-3">
+      <h2><%= pluralize(post.errors.count, "error") %> prohibited this post from being saved:</h2>
+
+      <ul class="list-disc ml-6">
+        <% post.errors.each do |error| %>
+          <li><%= error.full_message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="my-5">
+    <%= form.text_field :title,
+      placeholder: "The importance of language",
+      class: ["block px-3 py-2 mt-2 w-full font-bold text-3xl focus:outline-none"] %>
+  </div>
+
+  <div class="my-5">
+    <%= form.marksmith :body, placeholder: "Language is one of the keys to being human. It allows..." %>
+  </div>
+<% end %>

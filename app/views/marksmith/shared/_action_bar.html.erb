@@ -1,0 +1,33 @@
+<%= tag.markdown_toolbar for: textarea_id,
+  class: class_names("flex justify-around bg-white rounded-lg shadow-sm m-4 mt-12 w-full max-w-lg p-4 ms:flex ms:flex-wrap ms:px-2 ms:py-1", "ms:pointer-events-none": disabled),
+  data: { marksmith_target: "toolbar" } do
+%>
+
+  <%= marksmith_toolbar_button "bold",           hotkey: "Meta+b", hotkey_scope: textarea_id %>
+  <%= marksmith_toolbar_button "header",         hotkey: "Meta+h", hotkey_scope: textarea_id %>
+  <%= marksmith_toolbar_button "italic",         hotkey: "Meta+i", hotkey_scope: textarea_id %>
+  <%= marksmith_toolbar_button "quote" %>
+  <%= marksmith_toolbar_button "code" %>
+  <%= marksmith_toolbar_button "link" %>
+  <%= marksmith_toolbar_button "image" %>
+  <%= marksmith_toolbar_button "unordered-list" %>
+  <%= marksmith_toolbar_button "ordered-list" %>
+  <%= marksmith_toolbar_button "task-list" %>
+
+  <div class="border border-r-1 border-solid border-gray-200"></div>
+
+  <%= button_to @post, method: :post do %>
+    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="currentColor">
+      <path d="M389-280.85 209.62-459.23 246.38-497 389-354.38 713.62-678l36.76 36.77L389-280.85Z"/>
+    </svg>
+  <% end %>
+
+  <% unless @post.new_record? %>
+    <%= button_to @post, class: "cursor-pointer", method: :delete, data: { turbo_confirm: "Are you sure?" } do %>
+      <svg xmlns="http://www.w3.org/2000/svg" height="20px" viewBox="0 -960 960 960" width="20px" fill="currentColor">
+        <path d="M324.31-164q-26.62 0-45.47-18.84Q260-201.69 260-228.31V-696h-48v-52h172v-43.38h192V-748h172v52h-48v467.26q0 27.74-18.65 46.24Q662.7-164 635.69-164H324.31ZM648-696H312v467.69q0 5.39 3.46 8.85t8.85 3.46h311.38q4.62 0 8.46-3.85 3.85-3.84 3.85-8.46V-696ZM400.16-288h51.99v-336h-51.99v336Zm107.69 0h51.99v-336h-51.99v336ZM312-696v480-480Z"/>
+      </svg>
+    <% end %>
+  <% end %>
+<% end %>
+

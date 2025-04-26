@@ -1,0 +1,8 @@
+<%= tag.div class: class_names(
+  "flex flex-col items-center fixed top-0 left-0 right-0 w-full"
+) do %>
+  <%= render partial: "marksmith/shared/tabs" if false %>
+
+  <%= render partial: "marksmith/shared/action_bar", locals: { textarea_id:, disabled: } %>
+<% end %>
+

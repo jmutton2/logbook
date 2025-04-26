@@ -1,0 +1,24 @@
+<%= content_tag :div,
+  id: editor.id,
+  class: "marksmith ms:block ms:flex-col ms:w-full ms:rounded-md ms:@container ms:outline-blue-500 ms:-outline-offset-1",
+  data: {
+    controller: "marksmith list-continuation",
+    action: "
+      beforeinput->list-continuation#handleBeforeInput
+      input->list-continuation#handleInput
+    ",
+    unique_selector: ".#{@input_id}", # used to pinpoint the exact element in which to insert the attachment
+    marksmith_preview_url_value: marksmith.markdown_previews_path,
+    marksmith_file_uploads_enabled_value: editor.enable_file_uploads,
+    marksmith_active_tab_class: "bg-white",
+    marksmith_attach_url_value: editor.upload_url,
+    marksmith_extra_preview_params_value: editor.extra_preview_params.as_json,
+    **editor.controller_data_attributes,
+  } do %>
+  <div class="ms:w-full ms:flex ms:flex-1">
+    <%= render partial: "marksmith/shared/editor_pane", locals: { editor: } %>
+    <%= render partial: "marksmith/shared/preview_pane", locals: { editor: } %>
+  </div>
+  <%= render partial: "marksmith/shared/toolbar", locals: { textarea_id: editor.textarea_id, disabled: editor.disabled} %>
+<% end %>
+
